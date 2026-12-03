@@ -78,41 +78,21 @@
   }
 
   /* ------------------------------------------------------------------
-     2. Video Testimonial Modal (Real MP4 Playback)
+     2. Click-to-Load Vimeo Testimonial Facades (Fast Page Load)
      ------------------------------------------------------------------ */
-  const modal = document.getElementById('videoModal');
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  const modalClose = document.getElementById('modalClose');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalVideo = document.getElementById('modalVideo');
-
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (modalVideo) {
-      modalVideo.pause();
-      modalVideo.removeAttribute('src');
-      modalVideo.load();
-    }
-  };
-
-  document.querySelectorAll('.video-card__thumb').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      modalTitle.textContent = btn.dataset.videoTitle || 'Client Testimonial';
-      if (modalVideo && btn.dataset.videoSrc) {
-        modalVideo.src = btn.dataset.videoSrc;
-        modalVideo.play().catch(() => {});
-      }
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      modalClose.focus();
+  document.querySelectorAll('.vimeo-facade').forEach((facade) => {
+    const trigger = facade.querySelector('.video-card__thumb');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = facade.dataset.vimeoSrc;
+      iframe.title = facade.dataset.vimeoTitle || 'Client Testimonial';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      facade.innerHTML = '';
+      facade.appendChild(iframe);
     });
-  });
-
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
   /* ------------------------------------------------------------------

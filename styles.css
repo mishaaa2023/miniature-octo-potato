@@ -380,7 +380,7 @@ button {
   margin-bottom: 24px;
 }
 
-.vimeo-embed {
+.vimeo-facade {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -388,7 +388,7 @@ button {
   overflow: hidden;
 }
 
-.vimeo-embed iframe {
+.vimeo-facade iframe {
   position: absolute;
   inset: 0;
   width: 100%;

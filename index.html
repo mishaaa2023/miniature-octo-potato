@@ -7,6 +7,7 @@
   <meta name="description" content="Your strategy call is confirmed. Watch this brief video before our meeting, hear from past clients, review Mike's coaching process, and check out the podcast." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://player.vimeo.com" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -77,16 +78,23 @@
           </p>
         </div>
 
-        <!-- Featured Lead Video (Full Row — Vimeo 1015(1)) -->
+        <!-- Featured Lead Video (Full Row — Click-to-load Vimeo 1015(1) with Yellow Play Button) -->
         <article class="featured-video">
-          <div class="vimeo-embed featured-video__embed">
-            <iframe
-              src="https://player.vimeo.com/video/1252153047?autopause=0&amp;player_id=0&amp;app_id=58479&amp;title=0&amp;byline=0&amp;portrait=0"
-              frameborder="0"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              title="1015(1)"
-            ></iframe>
+          <div
+            class="vimeo-facade featured-video__embed"
+            data-vimeo-src="https://player.vimeo.com/video/1252153047?autoplay=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;app_id=58479"
+            data-vimeo-title="1015(1)"
+          >
+            <button type="button" class="video-card__thumb featured-video__thumb" aria-label="Play Client Story #1">
+              <span class="video-card__bg video-card__bg--1" aria-hidden="true"></span>
+              <span class="video-card__overlay">
+                <span class="video-card__play" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
           </div>
 
           <div class="featured-video__content">
